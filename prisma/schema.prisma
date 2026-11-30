@@ -25,6 +25,7 @@ enum GameType {
   UNSCRAMBLE
   FINISH_LINE
   SILHOUETTE
+  MIX_REVEAL
 }
 
 enum UserRole {

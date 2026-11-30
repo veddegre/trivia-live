@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { BrandProvider } from "@/components/BrandProvider";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { JoinQr } from "@/components/JoinQr";
+import { MixRevealAudio } from "@/components/MixRevealAudio";
 import { ReverseRevealAudio } from "@/components/ReverseRevealAudio";
 import { SpeedRevealAudio } from "@/components/SpeedRevealAudio";
 import { ZoomRevealImage } from "@/components/ZoomRevealImage";
@@ -708,6 +709,16 @@ export function HostScreen({
               />
             )}
 
+            {hasAudio && state.gameType === "MIX_REVEAL" && (
+              <MixRevealAudio
+                src={state.question.audioUrl!}
+                openedAt={state.questionOpenedAt}
+                pausedAt={state.questionPausedAt}
+                onPlayRequest={isHost ? startClock : undefined}
+                className="mx-auto mt-4 w-full max-w-xl shrink-0"
+              />
+            )}
+
             {hasAudio && state.gameType === "AUDIO_SPEED" && (
               <SpeedRevealAudio
                 src={state.question.audioUrl!}
@@ -827,6 +838,13 @@ export function HostScreen({
               )}
               {hasAudio && state.gameType === "AUDIO_REVERSE" && (
                 <ReverseRevealAudio
+                  src={state.question.audioUrl!}
+                  revealed
+                  className="mt-3 w-full shrink-0"
+                />
+              )}
+              {hasAudio && state.gameType === "MIX_REVEAL" && (
+                <MixRevealAudio
                   src={state.question.audioUrl!}
                   revealed
                   className="mt-3 w-full shrink-0"

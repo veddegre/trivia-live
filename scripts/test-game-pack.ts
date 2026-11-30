@@ -155,6 +155,13 @@ async function main() {
   assert.equal(mixedQuestions[2].audioKey, "clip.mp3");
   assert.equal(mixedQuestions[2].imageKey, null);
 
+  const mixPack = parsePackJson({
+    ...zoomPack,
+    title: "Mix night",
+    gameType: "MIX_REVEAL",
+  });
+  assert.equal(mixPack.gameType, "MIX_REVEAL");
+
   assert.equal(copyTitle("Bass"), "Bass (copy)");
 
   console.log("game-pack tests passed");

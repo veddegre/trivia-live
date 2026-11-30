@@ -703,7 +703,9 @@ function PlayInner({ code }: { code: string }) {
                       : "Listen on the host speakers"
                     : state.gameType === "AUDIO_REVERSE"
                       ? "Wait for the host to play the clip backwards"
-                      : "Wait for the host to play the snippet"}
+                      : state.gameType === "MIX_REVEAL"
+                        ? "Wait for the host to play the mix"
+                        : "Wait for the host to play the snippet"}
                 </p>
               )}
               {state.question.wager && !state.question.typed && !state.question.closest && (

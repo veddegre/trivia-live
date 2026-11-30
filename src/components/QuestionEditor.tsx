@@ -52,21 +52,25 @@ export function emptyQuestion(gameType: GameType = "TRIVIA"): DraftQuestion {
           ? "Who is this?"
           : gameType === "AUDIO_SPEED"
             ? "Name that tune"
-            : gameType === "AUDIO_REVERSE"
-              ? "What's playing backwards?"
-              : gameType === "UNSCRAMBLE"
-                ? "Unscramble this"
-                : gameType === "FINISH_LINE"
-                  ? "Name that line"
-                  : "",
+            : gameType === "MIX_REVEAL"
+              ? "Name that song"
+              : gameType === "AUDIO_REVERSE"
+                ? "What's playing backwards?"
+                : gameType === "UNSCRAMBLE"
+                  ? "Unscramble this"
+                  : gameType === "FINISH_LINE"
+                    ? "Name that line"
+                    : "",
     options: ["", "", "", ""],
     correctIndex: 0,
     timeLimitSec:
-      gameTypeUsesImage(gameType) ||
-      gameTypeUsesAudio(gameType) ||
-      gameTypeUsesRevealText(gameType)
-        ? 45
-        : 30,
+      gameType === "MIX_REVEAL"
+        ? 60
+        : gameTypeUsesImage(gameType) ||
+            gameTypeUsesAudio(gameType) ||
+            gameTypeUsesRevealText(gameType)
+          ? 45
+          : 30,
     basePoints: SCORE_BASE_DEFAULT,
     timeBonus: SCORE_TIME_BONUS_DEFAULT,
     bonus: "NONE",
@@ -135,6 +139,7 @@ export function QuestionEditor({
   const isImage = isZoom || isPictureFinish || isSilhouette;
   const isAudio = gameTypeUsesAudio(gameType);
   const isReverse = gameType === "AUDIO_REVERSE";
+  const isMixAudio = gameType === "MIX_REVEAL";
   const isUnscramble = gameType === "UNSCRAMBLE";
   const isFinishLine = gameType === "FINISH_LINE";
   const isRevealText = gameTypeUsesRevealText(gameType);
@@ -468,9 +473,11 @@ export function QuestionEditor({
                 Audio clip
               </span>
               <p className="text-xs text-muted">
-                {isReverse
-                  ? "Upload a short clip (MP3, M4A, WAV — about 12–20 seconds). It plays backwards on the host speakers until reveal, then you can replay it forwards."
-                  : "Upload a short snippet you chopped in Audacity (MP3, M4A, WAV — about 12–20 seconds). It starts fast and eases to normal speed."}{" "}
+                {isMixAudio
+                  ? "Upload the mixed build (MP3 or M4A works best) — about 50–70 seconds, sparse at the start, full by the end. Play it at normal speed; the arrangement is the puzzle."
+                  : isReverse
+                    ? "Upload a short clip (MP3, M4A, WAV — about 12–20 seconds). It plays backwards on the host speakers until reveal, then you can replay it forwards."
+                    : "Upload a short snippet you chopped in Audacity (MP3, M4A, WAV — about 12–20 seconds). It starts fast and eases to normal speed."}{" "}
                 Only use audio you have the right to host: your own recordings,
                 public domain, or a license that allows this use. A venue
                 playlist license is not enough, and a short clip is not
@@ -572,15 +579,17 @@ export function QuestionEditor({
                   ? "Who is this?"
                   : isZoom || isSilhouette
                     ? "What is this?"
-                    : isReverse
-                      ? "What's playing backwards?"
-                      : isUnscramble
-                        ? "Unscramble this"
-                        : isFinishLine
-                          ? "Name that line"
-                          : isAudio
-                            ? "Name that tune"
-                            : "Enter your question…"
+                    : isMixAudio
+                      ? "Name that song"
+                      : isReverse
+                        ? "What's playing backwards?"
+                        : isUnscramble
+                          ? "Unscramble this"
+                          : isFinishLine
+                            ? "Name that line"
+                            : isAudio
+                              ? "Name that tune"
+                              : "Enter your question…"
               }
               value={q.prompt}
               onChange={(e) => onChange({ ...q, prompt: e.target.value })}
@@ -744,7 +753,11 @@ export function QuestionEditor({
               Timer
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
-              {[...(isImage || isAudio || isRevealText ? [15, 30, 45, 60] : [15, 30, 60])].map((sec) => {
+              {[...(isMixAudio
+                ? [50, 60, 75]
+                : isImage || isAudio || isRevealText
+                  ? [15, 30, 45, 60]
+                  : [15, 30, 60])].map((sec) => {
                 const on = q.timeLimitSec === sec;
                 return (
                   <button
@@ -847,7 +860,7 @@ export function QuestionEditor({
             </p>
           )}
 
-          {isAudio && !isReverse && (
+          {isAudio && !isReverse && !isMixAudio && (
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.16em] text-amber">
                 Starting speed

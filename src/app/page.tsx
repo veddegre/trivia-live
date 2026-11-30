@@ -98,7 +98,7 @@ export default function HomePage() {
           {[
             [
               "Create a game",
-              "In Admin, each question is Trivia, Image Zoom, Picture Finish, Silhouette, Guess the Song, Backwards Song, Unscramble, or Finish the Line. A night can mix them. Add timers and scoring, or drop in a trivia bank as a named round.",
+              "In Admin, each question is Trivia, Image Zoom, Picture Finish, Silhouette, Guess the Song, Backwards Song, Mix Reveal, Unscramble, or Finish the Line. A night can mix them. Add timers and scoring, or drop in a trivia bank as a named round.",
             ],
             [
               "Open the lobby",
@@ -106,7 +106,7 @@ export default function HomePage() {
             ],
             [
               "Play live",
-              "Everyone answers on their phones. Fastest correct answers earn more points. Photos and song clips play on the host screen and any watch TVs — phones stay the answer pad.",
+              "Everyone answers on their phones. Fastest correct answers earn more points. Photos and audio play on the host screen and any watch TVs — phones stay the answer pad.",
             ],
             [
               "Crown a winner",
@@ -151,6 +151,10 @@ export default function HomePage() {
             [
               "Backwards Song",
               "A short clip plays backwards on the room speakers. Reveal replays it forwards.",
+            ],
+            [
+              "Mix Reveal",
+              "A mix starts with a few instruments on the room speakers and fills in at normal speed.",
             ],
             [
               "Silhouette",

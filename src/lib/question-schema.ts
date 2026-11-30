@@ -28,6 +28,7 @@ export const gameTypeSchema = z.enum([
   "UNSCRAMBLE",
   "FINISH_LINE",
   "SILHOUETTE",
+  "MIX_REVEAL",
 ]);
 
 export const questionSchema = z.object({
@@ -116,7 +117,9 @@ export function assertQuestionsForGameType(
       if (!q.audioKey) {
         return type === "AUDIO_REVERSE"
           ? "Each Backwards Song question needs an uploaded audio clip"
-          : "Each Guess the Song question needs an uploaded audio clip";
+          : type === "MIX_REVEAL"
+            ? "Each Mix Reveal question needs an uploaded audio clip"
+            : "Each Guess the Song question needs an uploaded audio clip";
       }
       if (!mediaFileExists(q.audioKey)) {
         return "An audio clip is missing — re-upload it and try again";

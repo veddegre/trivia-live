@@ -6,12 +6,12 @@
 
 Live trivia for up to **200 players**. Build games ahead of time, open a host screen on a big display, and let people answer from their phones. Scores update live; correct + faster answers rank higher.
 
-Each question picks its own type: classic multiple-choice **Trivia**, **Image Zoom**, **Picture Finish**, **Silhouette**, **Guess the Song**, **Backwards Song**, **Unscramble**, or **Finish the Line**. A night can mix them. A question can also be a **closest number** (nearest guess wins, ties included) or a **wager** (players bet up to their current score; a miss subtracts the bet).
+Each question picks its own type: classic multiple-choice **Trivia**, **Image Zoom**, **Picture Finish**, **Silhouette**, **Guess the Song**, **Backwards Song**, **Mix Reveal**, **Unscramble**, or **Finish the Line**. A night can mix them. A question can also be a **closest number** (nearest guess wins, ties included) or a **wager** (players bet up to their current score; a miss subtracts the bet).
 
 ## Features
 
 - **Admin** — create and edit games. Each question has its own type, timer, and points. A night can mix types. Optional late-join lock, **Team night**, **Allow changing answers**, and named rounds (Movies, Science, Final). **Question banks** are reusable trivia pools (the bank name becomes the round). Search and sort the games list. **Preview as player** shows the phone layout without the photo, clip, puzzle text, or correct answer.
-- **Eight question types** — Trivia, Image Zoom, Picture Finish, Silhouette, Unscramble, Finish the Line, Guess the Song, and Backwards Song. Setup and what each screen shows are under [Question types](#question-types).
+- **Nine question types** — Trivia, Image Zoom, Picture Finish, Silhouette, Unscramble, Finish the Line, Guess the Song, Backwards Song, and Mix Reveal. Setup and what each screen shows are under [Question types](#question-types).
 - **Answer styles** — any question can instead be a typed answer, a closest number, or a wager. See [Answer styles](#answer-styles).
 - **Host screen** — join code, QR → `/join?code=…`, typed join URL, second-TV watch URL, live lobby roster, reveal, between-round standings, podium finish. Opening the host screen opens the lobby. Start, Lock, Continue, Pause, and Add 10 seconds are on that screen, so a night can be run from the display alone. **Phone controls** (`/remote/[code]`) is the same set plus Remove, Skip, and Void, for a second device. Song rounds still use Play on the big screen so the room speakers can start.
 - **Spectator** — `/watch/[code]` is the same big-screen board, including photos, puzzles, and song audio, with no Start, Lock, Remove, or Play again. Anyone with the join code can open it; it never includes the host token and does not open the lobby.
@@ -94,7 +94,7 @@ Login is **email + password** (not a shared single password).
 
 You can **Edit** a game in admin to fix questions or settings before answers exist (or after Play again). Mid-round edits are blocked.
 
-**Duplicate** makes a draft copy for you (new join code). **Send a copy** does the same for another host on this site. **Export** downloads a pack to move a night between machines or email it; **Import pack** on My games turns that file into a new draft. Image Zoom, Picture Finish, Silhouette, Guess the Song, and Backwards Song packs include the uploaded files — only export audio you have the right to share.
+**Duplicate** makes a draft copy for you (new join code). **Send a copy** does the same for another host on this site. **Export** downloads a pack to move a night between machines or email it; **Import pack** on My games turns that file into a new draft. Image Zoom, Picture Finish, Silhouette, Guess the Song, Backwards Song, and Mix Reveal packs include the uploaded files — only export audio you have the right to share.
 
 ### Join codes
 
@@ -157,6 +157,12 @@ The host taps **Play snippet** on the big screen. That starts the clip on the ro
 #### Backwards Song
 
 Same upload as Guess the Song. The host taps **Play** and the clip loops fully reversed on the room speakers. The round clock starts with that tap. A watch TV can play the reversed clip locally after that, without starting the clock. On the results screen, **Replay forwards** plays the original direction once. Phones never receive the audio file.
+
+#### Mix Reveal
+
+Upload a mixed build per question, about 50–70 seconds. It should already start with a few instruments and fill in — the app plays it at **1×** and does not speed the file up. Match the question timer to the clip (default **60s**). Use MP3 or M4A; a ~60s WAV can hit the 10 MB upload cap.
+
+The host taps **Play mix** on the big screen. That starts the mix on the room speakers and starts the round clock. A watch TV can then play the mix locally without starting or restarting the clock. On the results screen, **Replay** plays the file from the top. Phones never receive the audio file. Pause and Add 10 seconds are available only after Play has started the clock.
 
 **Only use audio you have the right to host.** A short clip is not automatically fair use, and a venue’s ASCAP/BMI/SESAC license covers playing music in the room — not copying files into this app. Use clips you created, recordings in the public domain, Creative Commons (or similar) licenses that allow this use, or a library whose license covers hosting and playback at your event. Do not upload commercial tracks from Spotify, YouTube, or a ripped CD unless you have a separate license that allows it.
 

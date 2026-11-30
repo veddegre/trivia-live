@@ -12,7 +12,8 @@ export type GameType =
   | "AUDIO_REVERSE"
   | "UNSCRAMBLE"
   | "FINISH_LINE"
-  | "SILHOUETTE";
+  | "SILHOUETTE"
+  | "MIX_REVEAL";
 
 export type PublicQuestion = {
   id: string;
@@ -133,6 +134,7 @@ export const GAME_TYPE_LABEL: Record<GameType, string> = {
   UNSCRAMBLE: "Unscramble",
   FINISH_LINE: "Finish the Line",
   SILHOUETTE: "Silhouette",
+  MIX_REVEAL: "Mix Reveal",
 };
 
 export function isGameType(value: unknown): value is GameType {
@@ -164,7 +166,11 @@ export function gameTypeUsesRevealText(type: GameType): boolean {
 }
 
 export function gameTypeUsesAudio(type: GameType): boolean {
-  return type === "AUDIO_SPEED" || type === "AUDIO_REVERSE";
+  return (
+    type === "AUDIO_SPEED" ||
+    type === "AUDIO_REVERSE" ||
+    type === "MIX_REVEAL"
+  );
 }
 
 export const DISPLAY_NAME_KEY = "trivia-display-name";
